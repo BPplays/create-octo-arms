@@ -755,6 +755,10 @@ public final class ActuatorRenderer {
     /** Draws a fitted Rig's Actuators of {@code pass}, and the items they carry. */
     static void draw(PoseStack ps, MultiBufferSource buffers, Player player, RigTier tier, float pt, TentacleRenderer.Space space, Pass pass) {
         if (!Actuators.fitted(player)) return;
+
+        VertexConsumer vc = LimbBuffer.get(buffers, space.firstPerson());
+        if (vc == null) return;
+
         TentacleRenderer.Sprites sp = TentacleRenderer.Sprites.of(TentacleRenderer.Style.of(tier));
         float time = player.tickCount + pt;
         Anim a = ANIMS.get(player.getId());
@@ -805,10 +809,7 @@ public final class ActuatorRenderer {
             }
         }
         boolean[] tip = new boolean[2];
-        VertexConsumer vc = LimbBuffer.get(buffers, space.firstPerson());
-        if (vc != null) {
-            for (int i = 0; i < 2; i++) if (arms[i] != null) tip[i] = drawArm(ps, vc, sp, arms[i], player.level(), space);
-        }
+        for (int i = 0; i < 2; i++) if (arms[i] != null) tip[i] = drawArm(ps, vc, sp, arms[i], player.level(), space);
         if (a == null || space.firstPerson() && !hands) return;
         for (int i = 0; i < 2; i++) {
             if (!tip[i]) continue;
