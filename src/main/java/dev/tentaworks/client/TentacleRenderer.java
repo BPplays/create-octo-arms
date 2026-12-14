@@ -264,6 +264,7 @@ public final class TentacleRenderer {
     static void drawRig(PoseStack ps, MultiBufferSource buffers, Player player, RigTier tier, RigVisuals.Visual visual, float pt, Space space) {
         Sprites sprites = Sprites.of(Style.of(tier));
         VertexConsumer vc = LimbBuffer.get(buffers, space.firstPerson);
+        if (vc == null) return;
         float deploy = visual == null || !space.world ? 0 : visual.deploy(pt);
         Matrix4f toTank = deploy > 0 ? new Matrix4f(space.toCamera).invert() : null;
         float time = player.tickCount + pt;

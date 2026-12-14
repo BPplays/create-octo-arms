@@ -806,7 +806,9 @@ public final class ActuatorRenderer {
         }
         boolean[] tip = new boolean[2];
         VertexConsumer vc = LimbBuffer.get(buffers, space.firstPerson());
-        for (int i = 0; i < 2; i++) if (arms[i] != null) tip[i] = drawArm(ps, vc, sp, arms[i], player.level(), space);
+        if (vc != null) {
+            for (int i = 0; i < 2; i++) if (arms[i] != null) tip[i] = drawArm(ps, vc, sp, arms[i], player.level(), space);
+        }
         if (a == null || space.firstPerson() && !hands) return;
         for (int i = 0; i < 2; i++) {
             if (!tip[i]) continue;

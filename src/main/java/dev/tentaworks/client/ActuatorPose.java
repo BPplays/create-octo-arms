@@ -33,7 +33,7 @@ public final class ActuatorPose {
     public static final float BREATH_TICKS = 70, GESTURE_TICKS = 170, GESTURE_LENGTH = 24;
     /** First person: distance of an Actuator's root from the eye, how far below it, and the angle past the frame's edge. */
     public static final double ENTRY_DISTANCE = 0.8, ENTRY_DROP = 0.32, ENTRY_MARGIN_DEGREES = 14;
-    public static final float MIN_OPACITY = 0.1F;
+    public static final float MIN_OPACITY = 0.0F;
     /** Ticks of the grab wind-up, the throw snap and return, and the Fitting flex. */
     public static final float WIND_UP_TICKS = 5, SNAP_TICKS = 2, FOLLOW_TICKS = 16, FLEX_TICKS = 20;
     /**

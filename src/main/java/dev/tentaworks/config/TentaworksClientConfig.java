@@ -44,8 +44,8 @@ public final class TentaworksClientConfig {
                 .translation(t + "movement.forward").defineEnum("forward", ForwardMode.LOOK);
         b.pop();
         b.translation(t + "firstPerson").push("firstPerson");
-        LIMB_OPACITY = b.comment("Opacity of every Limb (Tentacles and Actuators) in first person: 1.0 solid, 0.1 faint")
-                .translation(t + "firstPerson.limbOpacity").defineInRange("limbOpacity", 1.0, 0.1, 1.0);
+        LIMB_OPACITY = b.comment("Opacity of every Limb (Tentacles and Actuators) in first person: 1.0 solid, 0.1 faint, 0.0 off")
+                .translation(t + "firstPerson.limbOpacity").defineInRange("limbOpacity", 1.0, 0.0, 1.0);
         b.pop();
         b.translation(t + "hud").push("hud");
         CROSSHAIR = b.comment("Actuator marks around the crosshair: what the Actuators reach and hold, the Grab cue, Dual Wield")

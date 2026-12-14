@@ -16,6 +16,9 @@ final class LimbBuffer {
 
     static VertexConsumer get(MultiBufferSource buffers, boolean firstPerson) {
         int alpha = firstPerson ? ActuatorPose.alpha(TentaworksClientConfig.limbOpacity()) : 255;
+
+        if (alpha <= 0) return null;
+
         if (alpha >= 255) return buffers.getBuffer(RenderType.entityCutoutNoCull(InventoryMenu.BLOCK_ATLAS));
         return new Faded(buffers.getBuffer(RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS)), alpha);
     }
